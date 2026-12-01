@@ -34,14 +34,14 @@ router.post("/", validate(createSchema), async (req, res, next) => {
   try {
     const ipHash = hashIp(req.ip);
 
-    // try {
-    //   await IpLimit.create({ ipHash });
-    // } catch (e) {
-    //   if (e.code === 11000) {
-    //     return res.status(429).json({ message: "يمكنك إنشاء طلب واحد فقط كل 24 ساعة من نفس الجهاز/الشبكة" });
-    //   }
-    //   throw e;
-    // }
+    try {
+      await IpLimit.create({ ipHash });
+    } catch (e) {
+      if (e.code === 11000) {
+        return res.status(429).json({ message: "يمكنك إنشاء طلب واحد فقط كل 24 ساعة من نفس الجهاز/الشبكة" });
+      }
+      throw e;
+    }
 
     let request;
     try {
