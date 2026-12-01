@@ -44,7 +44,7 @@ export async function notifyDonors(request) {
       } catch (err) {
         console.error("email error", donor.email, err.message);
       }
-      await sleep(300); // فاصل بسيط لتجنب حظر مزوّد SMTP
+      await sleep(process.env.VERCEL ? 0 : 300);
     }
   } catch (err) {
     console.error("notifyDonors failed", err);

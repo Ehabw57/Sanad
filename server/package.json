@@ -9,6 +9,7 @@
     "gen:vapid": "node src/utils/genVapid.js"
   },
   "dependencies": {
+    "@vercel/functions": "^3.12.0",
     "cookie-parser": "^1.4.6",
     "cors": "^2.8.5",
     "dotenv": "^16.4.5",
