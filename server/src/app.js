@@ -19,9 +19,31 @@ app.use(helmet());
 app.use(cors({ origin: env.clientUrl, credentials: true }));
 app.use(express.json({ limit: "20kb" }));
 app.use(cookieParser());
+app.use(async (_req, _res, next) => {
+  try {
+    await connectDb();
+    next();
+  } catch (e) {
+    next(e);
+  }
+});
 
-app.use(rateLimit({ windowMs: 60_000, limit: 120, standardHeaders: true, legacyHeaders: false, message: { message: "طلبات كثيرة، حاول بعد قليل" } }));
-const strict = rateLimit({ windowMs: 15 * 60_000, limit: 30, standardHeaders: true, legacyHeaders: false, message: { message: "محاولات كثيرة، حاول لاحقًا" } });
+app.use(
+  rateLimit({
+    windowMs: 60_000,
+    limit: 120,
+    standardHeaders: true,
+    legacyHeaders: false,
+    message: { message: "طلبات كثيرة، حاول بعد قليل" },
+  }),
+);
+const strict = rateLimit({
+  windowMs: 15 * 60_000,
+  limit: 30,
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: { message: "محاولات كثيرة، حاول لاحقًا" },
+});
 
 app.get("/api/health", (_req, res) => res.json({ ok: true }));
 app.use("/api/auth", strict, authRoutes);
