@@ -3,7 +3,7 @@ import { useAuth } from "../context/AuthContext.jsx";
 import { api, errMsg } from "../api/client.js";
 import GoogleButton from "../components/GoogleButton.jsx";
 import BloodTypePicker from "../components/BloodTypePicker.jsx";
-import { enablePush, pushSupported } from "../api/push.js";
+import { enablePush, pushSupported, pushEnabled } from "../api/push.js";
 
 const d = (v) => (v ? new Date(v).toISOString().slice(0, 10) : "");
 
@@ -145,24 +145,26 @@ export default function Profile() {
         </div>
       </form>
 
-      <div className="box">
-        <h2>إشعارات المتصفح</h2>
-        <p className="muted">
-          تصلك تنبيهات حتى والموقع مغلق. تصلك أيضًا رسالة على بريدك {user.email}
-          .
-        </p>
-        {pushSupported() ? (
-          <button className="btn ghost" onClick={turnOnPush}>
-            فعّل إشعارات هذا الجهاز
-          </button>
-        ) : (
+      {!pushEnabled() && (
+        <div className="box">
+          <h2>إشعارات المتصفح</h2>
           <p className="muted">
-            هذا المتصفح لا يدعم الإشعارات. على iPhone أضف الموقع إلى الشاشة
-            الرئيسية أولًا.
+            تصلك تنبيهات حتى والموقع مغلق. تصلك أيضًا رسالة على بريدك{" "}
+            {user.email}.
           </p>
-        )}
-        {pushMsg && <p className="ok">{pushMsg}</p>}
-      </div>
+          {pushSupported() ? (
+            <button className="btn ghost" onClick={turnOnPush}>
+              فعّل إشعارات هذا الجهاز
+            </button>
+          ) : (
+            <p className="muted">
+              هذا المتصفح لا يدعم الإشعارات. على iPhone أضف الموقع إلى الشاشة
+              الرئيسية أولًا.
+            </p>
+          )}
+          {pushMsg && <p className="ok">{pushMsg}</p>}
+        </div>
+      )}
 
       <div className="row end">
         <button className="link" onClick={logout}>

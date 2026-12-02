@@ -7,6 +7,12 @@ const toUint8 = (b64) => {
 };
 
 export const pushSupported = () => "serviceWorker" in navigator && "PushManager" in window && "Notification" in window;
+export const pushEnabled = async () => {
+  const reg = await navigator.serviceWorker.getRegistration();
+  if (!reg) return false;
+  const sub = await reg.pushManager.getSubscription();
+  return !!sub;
+}
 
 export async function enablePush() {
   if (!pushSupported()) throw new Error("متصفحك لا يدعم إشعارات الويب (على iPhone أضف الموقع إلى الشاشة الرئيسية أولًا)");
