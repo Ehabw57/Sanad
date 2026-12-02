@@ -3,7 +3,7 @@ import { useAuth } from "../context/AuthContext.jsx";
 import { api, errMsg } from "../api/client.js";
 import GoogleButton from "../components/GoogleButton.jsx";
 import BloodTypePicker from "../components/BloodTypePicker.jsx";
-import { enablePush, pushSupported, pushEnabled } from "../api/push.js";
+import { enablePush, pushSupported } from "../api/push.js";
 
 const d = (v) => (v ? new Date(v).toISOString().slice(0, 10) : "");
 
@@ -145,7 +145,13 @@ export default function Profile() {
         </div>
       </form>
 
-      {!pushEnabled() && (
+      {Notification.permission === "denied" && (
+        <p className="alert soft">
+          لقد رفضت إشعارات المتصفح. لتفعيلها، اذهب لإعدادات المتصفح وابحث عن
+          إشعارات الموقع.
+        </p>
+      )}
+      {Notification.permission === "default" && (
         <div className="box">
           <h2>إشعارات المتصفح</h2>
           <p className="muted">
@@ -164,6 +170,11 @@ export default function Profile() {
           )}
           {pushMsg && <p className="ok">{pushMsg}</p>}
         </div>
+      )}
+      {Notification.permission === "granted" && (
+        <p className="ok soft">
+          إشعارات المتصفح مفعّلة. ستصلك تنبيهات حتى والموقع مغلق.
+        </p>
       )}
 
       <div className="row end">
